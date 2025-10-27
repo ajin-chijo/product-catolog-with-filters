@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Catalog with Filters</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #fff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      padding: 20px;
+      border-bottom: 1px solid #eee;
+    }
+    header h2 {
+      margin: 0;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+    .filters {
+      border-right: 1px solid #eee;
+      padding-right: 20px;
+    }
+    .filter-group {
+      margin-bottom: 25px;
+    }
+    .filter-group h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .filter-group label {
+      display: block;
+      margin: 5px 0;
+      font-size: 15px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      border: 1px solid #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .product-card:hover {
+      transform: scale(1.02);
+    }
+    .product-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .product-card h4 {
+      margin: 10px 0 5px;
+    }
+    .product-card p {
+      font-size: 13px;
+      color: #777;
+      margin: 0 10px 10px;
+    }
+    .price {
+      font-weight: bold;
+      color: #222;
+    }
+    .buy-btn {
+      background-color: #00c853;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+    .buy-btn:hover {
+      background-color: #009e47;
+    }
+    .rating span {
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Fruits and Vegetables</h2>
+</header>
+
+<div class="container">
+  <!-- Sidebar Filters -->
+  <aside class="filters">
+    <div class="filter-group">
+      <h3>Categories</h3>
+      <label><input type="checkbox" checked> Vegetables</label>
+      <label><input type="checkbox"> Fruits</label>
+      <label><input type="checkbox"> Kitchen Accessories</label>
+      <label><input type="checkbox"> Chef’s Tips</label>
+    </div>
+
+    <div class="filter-group">
+      <h3>Brands</h3>
+      <label><input type="checkbox" checked> Royal Fields</label>
+      <label><input type="checkbox" checked> Crasmas Fields</label>
+      <label><input type="checkbox" checked> Vegetarism Farm</label>
+      <label><input type="checkbox"> Farmer Field Eve</label>
+      <label><input type="checkbox"> True Farmar Store</label>
+    </div>
+
+    <div class="filter-group">
+      <h3>Rating</h3>
+      <label><input type="checkbox"> ⭐⭐⭐⭐⭐</label>
+      <label><input type="checkbox"> ⭐⭐⭐⭐</label>
+      <label><input type="checkbox"> ⭐⭐⭐</label>
+      <label><input type="checkbox"> ⭐⭐</label>
+      <label><input type="checkbox"> ⭐</label>
+    </div>
+  </aside>
+
+  <!-- Product Grid -->
+  <section class="products" id="productGrid">
+    <div class="product-card" data-name="Fresh Cucumbers" data-price="36.99" data-img="https://cdn.pixabay.com/photo/2017/01/20/15/06/cucumbers-1993073_1280.jpg">
+      <img src="https://cdn.pixabay.com/photo/2017/01/20/15/06/cucumbers-1993073_1280.jpg" alt="Cucumber">
+      <h4>Fresh Cucumbers</h4>
+      <p>Organic farm cucumbers rich in fiber.</p>
+      <div class="rating"><span>⭐⭐⭐⭐</span></div>
+      <p class="price">$36.99</p>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-name="Carrots" data-price="36.99" data-img="https://cdn.pixabay.com/photo/2018/01/12/07/47/carrots-3072484_1280.jpg">
+      <img src="https://cdn.pixabay.com/photo/2018/01/12/07/47/carrots-3072484_1280.jpg" alt="Carrot">
+      <h4>Carrots</h4>
+      <p>Farm-fresh carrots full of vitamin A.</p>
+      <div class="rating"><span>⭐⭐⭐⭐</span></div>
+      <p class="price">$36.99</p>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+
+    <div class="product-card" data-name="Tomatoes" data-price="36.99" data-img="https://cdn.pixabay.com/photo/2016/03/05/19/02/tomatoes-1238251_1280.jpg">
+      <img src="https://cdn.pixabay.com/photo/2016/03/05/19/02/tomatoes-1238251_1280.jpg" alt="Tomatoes">
+      <h4>Tomatoes</h4>
+      <p>Juicy and fresh organic tomatoes.</p>
+      <div class="rating"><span>⭐⭐⭐</span></div>
+      <p class="price">$36.99</p>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Redirect to product details page with data
+  document.querySelectorAll('.buy-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const card = e.target.closest('.product-card');
+      const name = encodeURIComponent(card.dataset.name);
+      const price = encodeURIComponent(card.dataset.price);
+      const img = encodeURIComponent(card.dataset.img);
+      window.location.href = `product-details.html?name=${name}&price=${price}&img=${img}`;
+    });
+  });
+</script>
+
+</body>
+</html>
